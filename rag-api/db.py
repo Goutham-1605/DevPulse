@@ -19,7 +19,7 @@ def get_project_id_by_api_key(conn, api_key: str):
 def log_query(conn, project_id: int, question: str, answer: str, retrieved_event_ids: list):
     with conn.cursor() as cur:
         cur.execute(
-            "INSERT INTO queries (project_id, question, answer, retrieved_events) VALUES (%s, %s, %s, %s)",
+            "INSERT INTO queries (project_id, question, answer, retrieved_events) VALUES (%s, %s, %s, %s::uuid[])",
             (project_id, question, answer, retrieved_event_ids),
         )
         conn.commit()
