@@ -3,7 +3,7 @@ load_dotenv(dotenv_path="../.env")
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes import query, events
+from routes import query, events, ingest
 
 app = FastAPI(title="DevPulse RAG API")
 
@@ -16,6 +16,7 @@ app.add_middleware(
 
 app.include_router(query.router, prefix="/api")
 app.include_router(events.router, prefix="/api")
+app.include_router(ingest.router, prefix="/api")
 
 
 @app.get("/health")

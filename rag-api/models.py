@@ -27,3 +27,16 @@ class EventOut(BaseModel):
     severity: str
     message: str
     occurred_at: datetime
+
+
+class IngestEventRequest(BaseModel):
+    service: str
+    event_type: str
+    severity: str = "info"
+    message: str
+    metadata: dict = {}
+
+
+class IngestEventResponse(BaseModel):
+    status: str
+    event_id: str
